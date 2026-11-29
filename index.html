@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>College Feedback Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1 id="homeTitle">Made by Bhumit 26U010083, FOCP (ECE-10003)</h1>
+  <h1 id="title" hidden>College Feedback Board</h1>
+  <p id="intro">Rate your college, share feedback and report problems.</p>
+  <nav aria-label="Sections"><a href="#home">Home</a><a href="#you">Your details</a><a href="#rate">Rate your college</a><a href="#report">Report a problem</a><a href="#summary" id="summaryLink">Summary</a><a href="#admin">Admin</a></nav>
+</div></header>
+
+<main class="wrap" id="homeView">
+  <section>
+    <h2>About this website</h2>
+    <p>College Feedback Board is a website where students can rate their college, write feedback and report problems from a phone or computer.</p>
+  </section>
+  <div class="actions">
+    <a class="btn" href="#rate">Rate your college</a>
+    <a class="btn" href="#report">Report a problem</a>
+  </div>
+  <section>
+    <h2>How to use it</h2>
+    <ul>
+      <li><strong>1. Your details</strong>Enter your scholar number and college name. These are optional unless the admin makes them compulsory.</li>
+      <li><strong>2. Rate your college</strong>Choose an area, give 1 to 5 stars, add feedback if you like, then tap Submit rating.</li>
+      <li><strong>3. Report a problem</strong>Choose the problem area and type, set how urgent it is, describe it, then tap Submit report.</li>
+      <li><strong>4. Summary</strong>See the average rating, totals and charts for today or all time, when the admin has made the summary visible.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What you can rate</h2>
+    <ul id="homeAreas"></ul>
+  </section>
+  <section>
+    <h2>Problems you can report</h2>
+    <ul id="homeProblems"></ul>
+  </section>
+  <section>
+    <h2>Admin section</h2>
+    <p>The Admin section is locked with a passcode. The admin can read, search and delete entries, update the status of reports, download them as a CSV file, open or close the forms, set the college name and change the passcode.</p>
+  </section>
+  <section>
+    <h2>Your data</h2>
+    <p>Entries are saved only in the browser on the device where they are typed. They are not sent to the college or to other devices. The admin lock hides entries on screen but is not strong security, so do not write anything highly sensitive.</p>
+  </section>
+  <section>
+    <h2>Urgent help</h2>
+    <p>This website does not send your report to anyone. For ragging, call the National Anti-Ragging Helpline on <b>1800-180-5522</b> (toll free, India). In an emergency, call <b>112</b>.</p>
+  </section>
+  <section>
+    <h2>How it is built</h2>
+    <p>A single web page made with HTML, CSS and JavaScript.</p>
+  </section>
+</main>
+
+<main class="wrap" id="appView" hidden>
+  <section id="you">
+    <h2>Your details</h2>
+    <p class="hint" id="youHint"></p>
+    <form id="youForm" novalidate>
+      <div class="field"><label for="scholar">Scholar number</label><input type="text" id="scholar" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="college">College name</label><input type="text" id="college" maxlength="100" autocomplete="off"></div>
+    </form>
+  </section>
+
+  <section id="rate">
+    <h2>How is your college?</h2>
+    <p class="hint">Pick one area, give it stars and tell us why.</p>
+    <p class="notice" id="rateClosed" hidden>Ratings are closed by the admin.</p>
+    <form id="rateForm" novalidate>
+      <div class="field"><label for="area">What are you rating?</label><select id="area"></select></div>
+      <fieldset><legend>Your rating</legend><div class="stars" id="stars"><span id="starWord">Tap a star</span></div></fieldset>
+      <div class="field"><label for="comment">Your feedback (optional)</label><textarea id="comment" maxlength="500" placeholder="What is good? What should improve?"></textarea></div>
+      <button class="btn" type="button" id="rateBtn">Submit rating</button>
+      <p class="msg" id="rateMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="report">
+    <h2>What problem are you facing?</h2>
+    <p class="hint">Choose where the problem is, then what it is.</p>
+    <p class="notice" id="reportClosed" hidden>Problem reports are closed by the admin.</p>
+    <form id="reportForm" novalidate>
+      <fieldset><legend>Problem area</legend><div class="chips" id="cats"></div></fieldset>
+      <div class="field"><label for="ptype">Problem type</label><select id="ptype"></select></div>
+      <p class="notice" id="ragNote" hidden>This page does not send your report to anyone. For ragging, call the National Anti-Ragging Helpline on <b>1800-180-5522</b> (toll free, India) or tell your anti-ragging committee. For harassment, contact your college's complaints committee or a trusted staff member. In an emergency, call 112.</p>
+      <div class="field"><label for="place">Where is it? (optional)</label><input type="text" id="place" maxlength="80" placeholder="Block B, Room 214, Physics lab"></div>
+      <fieldset><legend>How urgent is it?</legend><div class="chips" id="urg"></div></fieldset>
+      <div class="field"><label for="details">Describe the problem</label><textarea id="details" maxlength="500" placeholder="What happens, and since when?"></textarea></div>
+      <button class="btn" type="button" id="reportBtn">Submit report</button>
+      <p class="msg" id="reportMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <p class="hint">Results from the entries saved on this device.</p>
+    <p class="notice" id="sampleNote" hidden>These figures include sample entries to show how the board works. The admin can clear them.</p>
+    <fieldset style="margin-top:16px"><legend>Show</legend><div class="chips" id="range"></div></fieldset>
+    <div class="stats">
+      <div><b id="sAvg">–</b><span>Average out of 5</span></div>
+      <div><b id="sRatings">0</b><span>Ratings</span></div>
+      <div><b id="sProblems">0</b><span>Problems</span></div>
+    </div>
+    <h3>Average rating by area</h3><div id="areaBars"></div>
+    <h3>Problems by area</h3><div id="catBars"></div>
+  </section>
+
+  <section id="admin">
+    <h2>Admin</h2>
+
+    <div id="setupBox" hidden>
+      <p class="hint">Create a passcode to lock this section. Use at least 6 characters. It cannot be recovered if you forget it.</p>
+      <form id="setupForm" novalidate>
+        <div class="field"><label for="newPass">New passcode</label><input type="password" id="newPass" autocomplete="new-password"></div>
+        <div class="field"><label for="newPass2">Type it again</label><input type="password" id="newPass2" autocomplete="new-password"></div>
+        <button class="btn" type="button">Create passcode</button>
+      </form>
+    </div>
+
+    <div id="loginBox" hidden>
+      <p class="hint">Locked. Enter the admin passcode to see reports and controls.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="pass">Passcode</label><input type="password" id="pass" autocomplete="current-password"></div>
+        <button class="btn" type="button">Unlock</button>
+      </form>
+    </div>
+
+    <p class="msg" id="lockMsg" role="status"></p>
+
+    <div id="panel" hidden>
+      <p class="hint">Unlocked. It locks again after 5 minutes without activity in this section, or when the page is reloaded.</p>
+      <button class="btn" type="button" id="lockBtn">Lock now</button>
+
+      <h3>Form controls</h3>
+      <form id="settingsForm" novalidate>
+        <label class="check"><input type="checkbox" id="setRatings">Accept ratings</label>
+        <label class="check"><input type="checkbox" id="setReports">Accept problem reports</label>
+        <label class="check"><input type="checkbox" id="setRequire">Make scholar number and college name compulsory</label>
+        <label class="check"><input type="checkbox" id="setSummary">Show the summary to everyone</label>
+        <h3>App details</h3>
+        <div class="field"><label for="setCollege">College name (shown in the title)</label><input type="text" id="setCollege" maxlength="100"></div>
+        <button class="btn" type="button">Save settings</button>
+        <p class="msg" id="settingsMsg" role="status"></p>
+      </form>
+
+      <h3>All reports and ratings</h3>
+      <div class="stats">
+        <div><b id="aOpen">0</b><span>Open reports</span></div>
+        <div><b id="aProgress">0</b><span>In progress</span></div>
+        <div><b id="aDone">0</b><span>Resolved</span></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="fKind">Show</label><select id="fKind"><option>Everything</option><option>Reports</option><option>Ratings</option></select></div>
+      <div class="field" style="margin-top:12px"><label for="fStatus">Report status</label><select id="fStatus"><option>Any status</option><option>Open</option><option>In progress</option><option>Resolved</option></select></div>
+      <div class="field" style="margin-top:12px"><label for="fSearch">Search</label><input type="search" id="fSearch" placeholder="Scholar number, college, place or words"></div>
+      <p class="hint" id="adminCount" style="margin:12px 0 4px"></p>
+      <ul id="adminList"></ul>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="exportBtn">Download CSV</button>
+        <button class="btn ghost" type="button" id="clearBtn">Clear all entries</button>
+        <button class="btn ghost" type="button" id="cancelBtn" hidden>Keep entries</button>
+      </div>
+      <p class="msg" id="clearMsg" role="status"></p>
+
+      <h3>Change passcode</h3>
+      <form id="changeForm" novalidate>
+        <div class="field"><label for="oldPass">Current passcode</label><input type="password" id="oldPass" autocomplete="current-password"></div>
+        <div class="field"><label for="nextPass">New passcode</label><input type="password" id="nextPass" autocomplete="new-password"></div>
+        <div class="field"><label for="nextPass2">Type the new passcode again</label><input type="password" id="nextPass2" autocomplete="new-password"></div>
+        <button class="btn" type="button">Change passcode</button>
+        <p class="msg" id="changeMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="foot">Entries stay in this browser. They are not sent to the college or shared with other students.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
